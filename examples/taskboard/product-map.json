@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "app": "Taskboard",
+  "builtFrom": "a1b2c3d",
+  "mappedAt": "2026-09-20T09:00:00.000Z",
+  "lastUpdated": "2026-09-20T14:30:00.000Z",
+  "converged": false,
+  "qualities": [
+    "data-integrity",
+    "accessibility"
+  ],
+  "charterIdeas": [
+    {
+      "text": "Import a malformed or oversized JSON backup and check whether existing board tasks survive",
+      "targets": [
+        "control:import-json"
+      ],
+      "source": "hunt:2026-09-20-c1"
+    },
+    {
+      "text": "Move tasks between columns using keyboard only, then reload to check persistence",
+      "targets": [
+        "control:move-task",
+        "control:task-card-menu"
+      ],
+      "source": "review"
+    }
+  ],
+  "folded": [
+    {
+      "ref": "hunt:2026-09-20-c1",
+      "at": "2026-09-20T14:30:00.000Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "surface:board",
+      "label": "Board",
+      "kind": "surface",
+      "traversals": 0,
+      "bugsFound": 0,
+      "dryStreak": 0,
+      "heat": "hot",
+      "children": [
+        {
+          "id": "panel:header",
+          "label": "Header bar",
+          "kind": "panel",
+          "traversals": 0,
+          "bugsFound": 0,
+          "dryStreak": 0,
+          "heat": "warm",
+          "children": [
+            {
+              "id": "control:new-task-input",
+              "label": "Add task",
+              "kind": "control",
+              "affordance": "input",
+              "dimensions": [
+                "data",
+                "interfaces"
+              ],
+              "qualities": [
+                "data-integrity"
+              ],
+              "probed": [
+                "data",
+                "interfaces"
+              ],
+              "traversals": 2,
+              "bugsFound": 0,
+              "dryStreak": 2,
+              "heat": "warm",
+              "notes": "Clean twice on input and save, but still warm until data-integrity is probed across reload."
+            },
+            {
+              "id": "control:filter-search",
+              "label": "Filter tasks",
+              "kind": "control",
+              "affordance": "input",
+              "dimensions": [
+                "data"
+              ],
+              "probed": [
+                "data"
+              ],
+              "traversals": 2,
+              "bugsFound": 0,
+              "dryStreak": 2,
+              "heat": "cold"
+            }
+          ]
+        },
+        {
+          "id": "panel:columns",
+          "label": "Task columns",
+          "kind": "panel",
+          "traversals": 0,
+          "bugsFound": 0,
+          "dryStreak": 0,
+          "heat": "hot",
+          "children": [
+            {
+              "id": "control:task-card-menu",
+              "label": "Card actions menu",
+              "kind": "control",
+              "affordance": "menu",
+              "dimensions": [
+                "operations",
+                "interfaces"
+              ],
+              "probed": [
+                "operations"
+              ],
+              "traversals": 1,
+              "bugsFound": 1,
+              "dryStreak": 0,
+              "heat": "hot",
+              "notes": "Parked: BUG-42 (archiving a card leaves stale count until reload) filed, not yet fixed."
+            },
+            {
+              "id": "control:move-task",
+              "label": "Move task across columns",
+              "kind": "control",
+              "affordance": "drag-handle",
+              "dimensions": [
+                "operations",
+                "time"
+              ],
+              "qualities": [
+                "accessibility"
+              ],
+              "traversals": 0,
+              "bugsFound": 0,
+              "dryStreak": 0,
+              "heat": "unknown",
+              "notes": "Keyboard move path not exercised yet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surface:settings",
+      "label": "Settings",
+      "kind": "surface",
+      "traversals": 0,
+      "bugsFound": 0,
+      "dryStreak": 0,
+      "heat": "hot",
+      "children": [
+        {
+          "id": "panel:preferences",
+          "label": "Preferences",
+          "kind": "panel",
+          "traversals": 0,
+          "bugsFound": 0,
+          "dryStreak": 0,
+          "heat": "warm",
+          "children": [
+            {
+              "id": "control:theme-toggle",
+              "label": "Dark mode",
+              "kind": "control",
+              "affordance": "toggle",
+              "dimensions": [
+                "time",
+                "platform"
+              ],
+              "probed": [
+                "time"
+              ],
+              "traversals": 1,
+              "bugsFound": 0,
+              "dryStreak": 1,
+              "heat": "warm"
+            }
+          ]
+        },
+        {
+          "id": "panel:backup",
+          "label": "Backup and restore",
+          "kind": "panel",
+          "traversals": 0,
+          "bugsFound": 0,
+          "dryStreak": 0,
+          "heat": "hot",
+          "children": [
+            {
+              "id": "control:export-json",
+              "label": "Export JSON",
+              "kind": "control",
+              "affordance": "button",
+              "dimensions": [
+                "data",
+                "interfaces"
+              ],
+              "qualities": [
+                "data-integrity"
+              ],
+              "traversals": 1,
+              "bugsFound": 0,
+              "dryStreak": 1,
+              "heat": "hot",
+              "heatOverride": {
+                "heat": "hot",
+                "reason": "same stale-archive count defect as BUG-42 on control:task-card-menu"
+              }
+            },
+            {
+              "id": "control:import-json",
+              "label": "Import JSON",
+              "kind": "control",
+              "affordance": "input",
+              "dimensions": [
+                "data",
+                "interfaces"
+              ],
+              "qualities": [
+                "data-integrity"
+              ],
+              "traversals": 0,
+              "bugsFound": 0,
+              "dryStreak": 0,
+              "heat": "unknown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

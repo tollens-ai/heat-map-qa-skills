@@ -1,0 +1,14 @@
+{
+  "name": "tollens-heat-map-qa",
+  "description": "Tollens Claude Code plugin for standalone heat-map-driven system testing and spec-blind exploratory QA.",
+  "owner": {
+    "name": "Tollens"
+  },
+  "plugins": [
+    {
+      "name": "heat-map-qa",
+      "source": ".",
+      "description": "Manage system testing from a product risk heat map and dispatch isolated, spec-blind exploratory QA hunts."
+    }
+  ]
+}

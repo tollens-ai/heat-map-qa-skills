@@ -1,0 +1,19 @@
+{
+  "name": "heat-map-qa",
+  "version": "0.1.0",
+  "description": "Standalone agent skills for heat-map-driven system testing and spec-blind exploratory QA sessions — no Tollens required.",
+  "author": {
+    "name": "Yanqing Cheng"
+  },
+  "homepage": "https://github.com/tollens-ai/heat-map-qa-skills",
+  "license": "MIT",
+  "keywords": [
+    "heat-map",
+    "qa",
+    "system-testing",
+    "exploratory-testing",
+    "quality-assurance",
+    "risk-based-testing",
+    "skills"
+  ]
+}
